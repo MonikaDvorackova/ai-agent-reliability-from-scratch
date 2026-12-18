@@ -50,9 +50,11 @@ proof of causal attribution or an adversarially independent observer. Never
 treat a matching observed state as proof that a particular agent caused it.
 No claims of regulatory compliance.
 
-## Companion article
+## Companion articles
 
 [Your AI agent reported success. Did it change anything?](articles/01-tool-success-is-not-state-verification.md) — a practical introduction to the reliability boundary.
+
+[The write succeeded. The reply never arrived. Would you retry?](articles/02-the-write-succeeded-the-reply-never-arrived.md) — a runnable SQLite lesson on retries and duplicate effects.
 
 ## Continue learning
 
