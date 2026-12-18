@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .advanced import coverage_demo, reconcile, retry_demo
 from .benchmark import evaluate
 from .core import Action, Approval, MemoryStore, Outcome, run
 
@@ -94,14 +95,21 @@ def demo(lab: str) -> dict:
                 "tool_reported_success": result["tool_success"],
                 "observed_outcome": result["outcome"],
                 "effect_proven_by_signed_receipt_alone": False}
+    if lab == "retry":
+        return retry_demo()
+    if lab == "partial":
+        return {"complete": reconcile(), "interrupted": reconcile(stop_after_first=True),
+                "unobserved": reconcile(stop_after_first=True, observation_available=False)}
+    if lab == "coverage":
+        return coverage_demo()
     raise ValueError(f"unknown lab: {lab}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("lab", choices=["approval", "evidence", "evaluation", "core", "all"])
+    labs = ("approval", "evidence", "evaluation", "core", "retry", "partial", "coverage")
+    parser.add_argument("lab", choices=(*labs, "all"))
     lab = parser.parse_args().lab
-    labs = ("approval", "evidence", "evaluation", "core")
     print(json.dumps({name: demo(name) for name in labs} if lab == "all" else demo(lab), indent=2))
 
 
