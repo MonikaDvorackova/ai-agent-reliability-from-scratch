@@ -2,31 +2,30 @@
 
 **A tool can report success without changing the world. Learn to verify what actually happened.**
 
-A hands-on, dependency-free first lesson on AI agent authorization and state
-verification. Start with a deliberately small deterministic example, then
-inject failures and compare tool self-reports against a separate read-back.
+A free, hands-on mini-course on authorization, execution, evidence and
+state verification. The local labs are deterministic and dependency-free.
 
-## Run in two commands
+## Start here
 
-Python 3.10+; no GPU, model weights, API keys or services required.
+Python 3.10+; no GPU, API keys, model weights, or services required.
 
 ```bash
 git clone https://github.com/MonikaDvorackova/ai-agent-reliability-from-scratch.git
 cd ai-agent-reliability-from-scratch
-python -m agent_reliability.benchmark
+python -m agent_reliability.course all
 python -m unittest discover -s tests -v
 ```
 
-Open [Lesson 01](notebooks/01_approval_is_not_execution.ipynb) in Jupyter for the guided version (optional Jupyter installation).
+| Lesson | What you will do |
+| --- | --- |
+| [01. Approval is not execution](lessons/01-approval-is-not-execution.md) | Compare a tool report with a separate read-back. |
+| [02. Evidence and replay](lessons/02-evidence-and-replay.md) | Verify a file of recorded outcomes and detect an edit or truncation. |
+| [03. Agent evaluation](lessons/03-agent-evaluation.md) | Score synthetic scenarios and report unknown outcomes separately. |
+| [04. AIGov Core integration](lessons/04-aigov-core-integration.md) | Map the local lab to a real SDK demo with simulated effects. |
 
-## What you will build
-
-| Lesson | Topic | Status |
-| --- | --- | --- |
-| 01 | Approval binding, tool execution, independent observation | Available |
-| 02 | Durable evidence and replay | Planned |
-| 03 | Agent evaluation under partial observability | Planned |
-| 04 | Integration with a real agent and AIGov Core | Planned |
+Start with the [guided notebook](notebooks/01_approval_is_not_execution.ipynb)
+if you prefer Jupyter. Each chapter also has a terminal-only path and an exercise
+with an expected result.
 
 ## First experiment
 
@@ -41,7 +40,7 @@ These are fixture checks, not estimates of real-world incident rates.
 ## Limits
 
 This is educational code: no LLM, real external service, cryptographic identity,
-durable audit log, concurrency guarantees or replay protection. Read-back is
+crash-safe audit log, concurrency guarantees or execution replay protection. Read-back is
 separate from the write response but uses the same simulated store; it is not
 proof of causal attribution or an adversarially independent observer. Never
 treat a matching observed state as proof that a particular agent caused it.
