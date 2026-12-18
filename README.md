@@ -22,6 +22,9 @@ python -m unittest discover -s tests -v
 | [02. Evidence and replay](lessons/02-evidence-and-replay.md) | Verify a file of recorded outcomes and detect an edit or truncation. |
 | [03. Agent evaluation](lessons/03-agent-evaluation.md) | Score synthetic scenarios and report unknown outcomes separately. |
 | [04. AIGov Core integration](lessons/04-aigov-core-integration.md) | Map the local lab to a real SDK demo with simulated effects. |
+| [05. Retries and idempotency](lessons/05-retries-and-idempotency.md) | Lose a reply after a SQLite commit and retry without a duplicate effect. |
+| [06. Partial completion](lessons/06-partial-completion.md) | Read back a workflow's effects after it stops between writes. |
+| [07. Coverage and abstention](lessons/07-coverage-and-abstention.md) | Compare evaluation policies without hiding unknown cases. |
 
 Start with the [guided notebook](notebooks/01_approval_is_not_execution.ipynb)
 if you prefer Jupyter. Each chapter also has a terminal-only path and an exercise
@@ -40,7 +43,8 @@ These are fixture checks, not estimates of real-world incident rates.
 ## Limits
 
 This is educational code: no LLM, real external service, cryptographic identity,
-crash-safe audit log, concurrency guarantees or execution replay protection. Read-back is
+crash-safe audit log or general concurrency guarantees. Lesson 05 demonstrates
+idempotency only for an effect represented by one SQLite row. Read-back is
 separate from the write response but uses the same simulated store; it is not
 proof of causal attribution or an adversarially independent observer. Never
 treat a matching observed state as proof that a particular agent caused it.
