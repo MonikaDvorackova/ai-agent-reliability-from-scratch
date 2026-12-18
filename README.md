@@ -47,6 +47,10 @@ proof of causal attribution or an adversarially independent observer. Never
 treat a matching observed state as proof that a particular agent caused it.
 No claims of regulatory compliance.
 
+## Companion article
+
+[Your AI agent reported success. Did it change anything?](articles/01-tool-success-is-not-state-verification.md) — a practical introduction to the reliability boundary.
+
 ## Continue learning
 
 See [From the toy example to AIGov Core](docs/aigov-core.md) for a trust-boundary
