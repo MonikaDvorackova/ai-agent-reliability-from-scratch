@@ -1,5 +1,11 @@
 # AI Agent Reliability from Scratch
 
+**Educational labs** · Authorization, execution and state verification
+
+**Verification:** Deterministic local exercises and tests · [GitHub Actions](https://github.com/MonikaDvorackova/ai-agent-reliability-from-scratch/actions)
+
+[Research engineering portfolio](https://github.com/MonikaDvorackova)
+
 **A tool can report success without changing the world. Learn to verify what actually happened.**
 
 A free, hands-on mini-course on authorization, execution, evidence and
