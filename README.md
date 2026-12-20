@@ -36,6 +36,13 @@ Start with the [guided notebook](notebooks/01_approval_is_not_execution.ipynb)
 if you prefer Jupyter. Each chapter also has a terminal-only path and an exercise
 with an expected result.
 
+### Choose a learning path
+
+- **Debugging an agent:** start with [05. Retries and idempotency](lessons/05-retries-and-idempotency.md). The SQLite fixture shows why a lost reply doesn't tell you whether the write committed, and how the retry avoids a second effect in that fixture.
+- **Evaluating an agent:** start with [03. Agent evaluation](lessons/03-agent-evaluation.md), then [07. Coverage and abstention](lessons/07-coverage-and-abstention.md). The synthetic cases show how unanswered observations affect coverage and why accuracy on decided cases isn't enough.
+
+Both paths run locally without AIGov Core. [04. AIGov Core integration](lessons/04-aigov-core-integration.md) is where the course moves from the fixtures to the SDK and its simulated-effects reference example.
+
 ## First experiment
 
 Eight hand-designed synthetic scenarios: correct write, silent no-op, incorrect
