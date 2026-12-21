@@ -1,0 +1,4 @@
+polars==1.42.0
+hypothesis==6.177.1
+nats-py==2.17.0
+pact-python==4.3.0

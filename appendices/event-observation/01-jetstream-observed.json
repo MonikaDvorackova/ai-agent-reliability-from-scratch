@@ -1,0 +1,16 @@
+[
+  {
+    "case": "no-op",
+    "puback": true,
+    "consumer_ack": true,
+    "state_after_puback_before_consumer": "open",
+    "observed_after_ack": "open"
+  },
+  {
+    "case": "commit",
+    "puback": true,
+    "consumer_ack": true,
+    "state_after_puback_before_consumer": "open",
+    "observed_after_ack": "closed"
+  }
+]
