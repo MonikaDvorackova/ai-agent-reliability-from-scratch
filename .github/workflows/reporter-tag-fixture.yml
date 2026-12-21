@@ -1,0 +1,27 @@
+name: Cross-repository reporter tag verification
+on:
+  push:
+    branches: [fixture/aigov-reporter-tag-v0-1-0]
+    paths: [.github/workflows/reporter-tag-fixture.yml]
+permissions: {}
+jobs:
+  report:
+    if: github.repository == 'MonikaDvorackova/ai-agent-reliability-from-scratch' && !github.event.repository.private
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - decision: ALLOW
+            observation: CHANGED
+          - decision: ALLOW
+            observation: UNCHANGED
+          - decision: ALLOW
+            observation: UNKNOWN
+          - decision: DENY
+            observation: NOT_ATTEMPTED
+          - decision: DENY
+            observation: CHANGED
+    uses: AIGovDev/aigov-core/.github/workflows/report-agent-effect.yml@evidence-summary-v0.1.0
+    with:
+      decision: ${{ matrix.decision }}
+      observation: ${{ matrix.observation }}
