@@ -1,0 +1,27 @@
+name: Cross-repository agent-effect reporter fixture
+on:
+  push:
+    branches: [fixture/aigov-reporter-cross-repo]
+    paths: [.github/workflows/reporter-fixture.yml]
+permissions: {}
+jobs:
+  report:
+    if: github.repository == 'MonikaDvorackova/ai-agent-reliability-from-scratch' && !github.event.repository.private
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - decision: ALLOW
+            observation: CHANGED
+          - decision: ALLOW
+            observation: UNCHANGED
+          - decision: ALLOW
+            observation: UNKNOWN
+          - decision: DENY
+            observation: NOT_ATTEMPTED
+          - decision: DENY
+            observation: CHANGED
+    uses: AIGovDev/aigov-core/.github/workflows/report-agent-effect.yml@0042db70277c4c7eea493711376988b8a703ea87
+    with:
+      decision: ${{ matrix.decision }}
+      observation: ${{ matrix.observation }}
