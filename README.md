@@ -36,6 +36,13 @@ Start with the [guided notebook](notebooks/01_approval_is_not_execution.ipynb)
 if you prefer Jupyter. Each chapter also has a terminal-only path and an exercise
 with an expected result.
 
+## Optional appendix
+
+[Pydantic AI: approval and SQLite readback](appendices/pydantic-approval-readback/README.md)
+uses a local scripted model to compare denial, an approved change, and an
+approved no-op. It requires Python 3.12 and an isolated dependency install;
+the seven base lessons and their test commands remain dependency-free.
+
 ## First experiment
 
 Eight hand-designed synthetic scenarios: correct write, silent no-op, incorrect
