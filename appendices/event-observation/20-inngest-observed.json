@@ -1,0 +1,56 @@
+[
+  {
+    "runtime": "Inngest SDK test engine; mocked resumed step, real SQLite",
+    "initial": {
+      "receipt": {
+        "accepted": true
+      },
+      "observed": "open",
+      "verdict": "MISMATCH"
+    },
+    "replay": {
+      "receipt": {
+        "accepted": true
+      },
+      "observed": "open",
+      "verdict": "MISMATCH"
+    },
+    "actionCalls": 1
+  },
+  {
+    "runtime": "Inngest SDK test engine; mocked resumed step, real SQLite",
+    "initial": {
+      "receipt": {
+        "accepted": true
+      },
+      "observed": "closed",
+      "verdict": "MATCH"
+    },
+    "replay": {
+      "receipt": {
+        "accepted": true
+      },
+      "observed": "closed",
+      "verdict": "MATCH"
+    },
+    "actionCalls": 1
+  },
+  {
+    "runtime": "Inngest SDK test engine; mocked resumed step, real SQLite",
+    "initial": {
+      "receipt": {
+        "accepted": true
+      },
+      "observed": "closed",
+      "verdict": "MATCH"
+    },
+    "replay": {
+      "receipt": {
+        "accepted": true
+      },
+      "observed": "open",
+      "verdict": "MISMATCH"
+    },
+    "actionCalls": 1
+  }
+]
